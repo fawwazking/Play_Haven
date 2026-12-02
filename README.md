@@ -26,15 +26,24 @@ Platform e-commerce untuk game fisik, konsol, aksesori, dan voucher digital. Pla
 
 ### Checkout
 
-<img src="docs/screenshots-checkout.png" alt="Halaman checkout dengan alamat pengiriman dan rincian biaya" width="900">
+<div align="center">
+  <img src="docs/screenshots-checkout.png" alt="Checkout Midtrans" width="720">
+  <p><em>Dark mode — form alamat, RajaOngkir JNE REG, 4 item, total Rp 2.640.000, tombol <strong>💳 Bayar via Midtrans Snap</strong> aktif.</em></p>
+</div>
 
 ### Pembayaran Midtrans Snap
 
-<img src="docs/screenshots-snap-modal.png" alt="Pilihan metode pembayaran pada Midtrans Snap" width="560">
+<div align="center">
+  <img src="docs/screenshots-snap-modal.png" alt="Pilihan metode pembayaran pada Midtrans Snap" width="560">
+  <p><em>Payment popup Midtrans Snap: total, order ID + countdown 24 jam, pilihan metode (BCA VA, QRIS GoPay/ShopeePay, Card, VA +6).</em></p>
+</div>
 
 ### Panduan Pembayaran
 
-<img src="docs/screenshots-payment-guide.png" alt="Panduan metode dan alur pembayaran PlayHaven" width="900">
+<div align="center">
+  <img src="docs/screenshots-payment-guide.png" alt="Panduan metode dan alur pembayaran PlayHaven" width="900">
+  <p><em>Dark mode — halaman <code>/metode-pembayaran</code>: alur Snap → QRIS/VA → webhook → struk.</em></p>
+</div>
 
 ## Teknologi
 
