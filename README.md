@@ -40,6 +40,13 @@
   <p><em>Form alamat + RajaOngkir courier + rincian biaya, diakhiri tombol <strong>💳 Bayar via Midtrans Snap</strong>.</em></p>
 </div>
 
+### Midtrans Snap — Payment Popup & Metode
+
+<div align="center">
+  <img src="docs/screenshots-snap-modal.png" alt="Midtrans Snap Modal" width="560">
+  <p><em>Payment popup Midtrans Snap: total, order ID + countdown 24 jam, pilihan metode (BCA Virtual Account, QRIS GoPay/ShopeePay, Card, VA +6).</em></p>
+</div>
+
 ### Panduan Metode Pembayaran (Midtrans)
 
 <div align="center">
