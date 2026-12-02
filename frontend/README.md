@@ -1,36 +1,32 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Next.js Frontend — PlayHaven
 
-## Getting Started
+Frontend dari [Play_Haven](https://github.com/fawwazking/Play_Haven). Lihat [README root](../README.md) untuk arsitektur, screenshot, dan setup lengkap.
 
-First, run the development server:
+## Setup Lokal
 
 ```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
+npm install
+cp .env.local.example .env.local   # atau isi manual
+npm run dev                        # http://localhost:3000
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+## `.env.local` (minimal)
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+| Var | Contoh |
+|---|---|
+| `NEXT_PUBLIC_API_URL` | `http://127.0.0.1:8000` |
+| `NEXT_PUBLIC_MIDTRANS_CLIENT_KEY` | `SB-Mid-client-...` |
+| `NEXT_PUBLIC_MIDTRANS_SNAP_URL` | `https://app.sandbox.midtrans.com/snap/snap.js` |
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+## Struktur
 
-## Learn More
+- `src/app/` — App Router routes (`/`, `/games`, `/checkout`, `/order-success`, `/metode-pembayaran`, `/admin-dashboard`, `/login`, `/register`)
+- `src/components/` — Header, Footer, CartDrawer, WhatsAppFloating, AuthModal, OrderStruk, ServiceBannerGrid
+- `src/context/` — `CartContext`, `AuthContext`
+- `src/hooks/` — `useRegion` (RajaOngkir provinces/cities)
+- `src/lib/api.ts` — `apiUrl`, `authHeaders`, `AUTH_TOKEN_KEY`
+- `src/data/staticGames.json` — fallback saat backend offline
 
-To learn more about Next.js, take a look at the following resources:
+## Deploy
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
-
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
-
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+Live di [playhaven-store.vercel.app](https://playhaven-store.vercel.app). Konfigurasi Vercel: `rootDirectory=frontend` di `vercel.json` root, dan semua `NEXT_PUBLIC_*` diisi di Vercel Environment Variables.
