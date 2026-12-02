@@ -1,190 +1,202 @@
-# 🎮 PlayHaven — Toko Game Fisik, Konsol & Voucher Digital
+# PlayHaven
 
-**PlayHaven** adalah e-commerce lengkap untuk kaset game Blu-ray/Disc (BD) multi-platform, konsol, aksesoris, dan voucher digital. Dibangun sebagai final project mata kuliah E-Commerce (Semester 5) oleh **Fawwaz Wijdan (Hqiraa)** & **Yafi Nur Firos**.
+Platform e-commerce untuk game fisik, konsol, aksesori, dan voucher digital. PlayHaven menyediakan katalog multi-platform, keranjang belanja, checkout dengan Midtrans Snap, perhitungan ongkos kirim, serta dashboard administrasi untuk mengelola pesanan dan stok.
 
-- 🏠 **Live:** [playhaven-store.vercel.app](https://playhaven-store.vercel.app)
-- 🔌 **Backend:** [playhaven-backend (Vercel)](https://github.com/fawwazking/Play_Haven)
-- 🧩 **Frontend / Backend** terdeselerisasi, komunikasikan via REST API versioned.
+[Lihat aplikasi](https://playhaven-store.vercel.app) · [Laporkan masalah](https://github.com/fawwazking/Play_Haven/issues)
 
----
+## Fitur Utama
 
-## ✨ Fitur Utama
+| Fitur | Deskripsi |
+| --- | --- |
+| Katalog multi-platform | Pilihan game untuk PlayStation, Xbox, dan Nintendo dengan varian kondisi baru, bekas, dan preorder. |
+| Keranjang belanja | Panel keranjang dengan penyimpanan lokal agar pilihan produk tetap tersedia saat halaman dimuat ulang. |
+| Pembayaran | Integrasi Midtrans Snap dalam mode sandbox untuk simulasi transaksi. |
+| Notifikasi pembayaran | Verifikasi signature SHA-512 pada webhook Midtrans untuk memperbarui status pesanan dan menangani pengembalian stok saat transaksi dibatalkan. |
+| Ongkos kirim | Integrasi RajaOngkir untuk pilihan layanan, biaya, dan estimasi pengiriman. |
+| Ringkasan pesanan | Halaman setelah checkout dengan rincian produk, biaya, status, dan kode QR invoice. |
+| Akun dan administrasi | Registrasi, login berbasis token, serta akses admin untuk mengelola pesanan, stok, dan pengguna. |
+| Dukungan pelanggan | Akses WhatsApp dari antarmuka aplikasi. |
+| Katalog cadangan | Data katalog statis untuk menjaga tampilan produk ketika backend tidak dapat diakses. |
 
-| Fitur | Detail |
-|---|---|
-| 🛍️ **Katalog Multi-Platform** | 88 judul game & 200+ varian fisik di 7 platform (PS3/4/5, Xbox One/S, Nintendo Switch, Wii). Parent `Game` + `GameVariant` (Baru / Bekas / Preorder) dengan konsol picker dinamis. |
-| 💳 **Payment Gateway — Midtrans Snap** | Checkout via **Midtrans Snap Sandbox**. Backend `snap.create_transaction()` → frontend `window.snap.pay(token)` → popup QRIS / Virtual Account (BCA, Mandiri, BRI, dll). |
-| 🔄 **Webhook Payment Verifikasi** | `POST /orders/payments/webhook/` validasi **SHA-512 signature** dari Midtrans, transisi status `PENDING → PAID` atomik, stok otomatis dipotong/restored. |
-| 🚚 **Cek Ongkir Realtime — RajaOngkir** | Integrasi [RajaOngkir Starter](https://rajaongkir.com) untuk JNE/TIKI/POS: harga & estimasi H berdasarkan berat, courier, dan kota/kabupaten tujuan. |
-| 🧾 **Struk & Invoice Setelah Pembayaran** | Halaman `/order-success?order=PH-XXXXXX` menampilkan item snapshot, rincian biaya, status, dan QR Code untuk invoice. |
-| 🔐 **Auth & RBAC Dual-Role** | `/api/v1/auth/register` + `login` token-based. Admin dashboard di `/admin-dashboard` di-guard role `is_staff`/`is_superuser`; customer biasa tidak akses. |
-| 📦 **Quick Cart Drawer (Slide-over)** | Cart UI geser dari kanan, dipicu dari header + dual-action product buttons. State via `CartContext`, persist di `localStorage`. |
-| 💬 **WhatsApp Floating Support** | `WhatsAppFloating.tsx` untuk CS langsung, terhubung ke `?order=` setelah pembayaran. |
-| 🌍 **Fallback Static Catalog** | `staticGames.json` di-serve saat backend tidak terjangkau — catalog tetap ter-render di client-side. |
+## Preview
 
----
+### Beranda
 
-## 📸 Preview
+<img src="docs/screenshots-home.png" alt="Beranda PlayHaven dengan banner dan katalog game" width="900">
 
-### Beranda — Hero, Trust Strip, Grid Product
+### Checkout
 
-<div align="center">
-  <img src="docs/screenshots-home.png" alt="PlayHaven Beranda" width="720">
-  <p><em>Hero cinematic (Zelda TOTK), trust strip (Midtrans / RajaOngkir / WA CS), dan grid "Top 10 Game BD".</em></p>
-</div>
+<img src="docs/screenshots-checkout.png" alt="Halaman checkout dengan alamat pengiriman dan rincian biaya" width="900">
 
-### Checkout — Form Pengiriman + Payment Gateway Midtrans Snap
+### Pembayaran Midtrans Snap
 
-<div align="center">
-  <img src="docs/screenshots-checkout.png" alt="Checkout Midtrans" width="720">
-  <p><em>Form alamat + RajaOngkir courier + rincian biaya, diakhiri tombol <strong>💳 Bayar via Midtrans Snap</strong>.</em></p>
-</div>
+<img src="docs/screenshots-snap-modal.png" alt="Pilihan metode pembayaran pada Midtrans Snap" width="560">
 
-### Midtrans Snap — Payment Popup & Metode
+### Panduan Pembayaran
 
-<div align="center">
-  <img src="docs/screenshots-snap-modal.png" alt="Midtrans Snap Modal" width="560">
-  <p><em>Payment popup Midtrans Snap: total, order ID + countdown 24 jam, pilihan metode (BCA Virtual Account, QRIS GoPay/ShopeePay, Card, VA +6).</em></p>
-</div>
+<img src="docs/screenshots-payment-guide.png" alt="Panduan metode dan alur pembayaran PlayHaven" width="900">
 
-### Panduan Metode Pembayaran (Midtrans)
+## Teknologi
 
-<div align="center">
-  <img src="docs/screenshots-payment-guide.png" alt="Pembayaran" width="720">
-  <p><em>Halaman <code>/metode-pembayaran</code>: alur Snap → QRIS/VA → webhook → struk.</em></p>
-</div>
+| Komponen | Teknologi |
+| --- | --- |
+| Frontend | Next.js 16, React 19, TypeScript, Tailwind CSS 4 |
+| Backend | Django 6.1, Django REST Framework |
+| Database | PostgreSQL, dengan konfigurasi koneksi melalui `dj-database-url` |
+| Pembayaran | Midtrans Snap |
+| Pengiriman | RajaOngkir |
+| Deployment | Konfigurasi Vercel tersedia untuk frontend dan backend |
 
----
+## Struktur Proyek
 
-## 🏗️ Arsitektur
-
-```
-frontend/ (Next.js 16, App Router, TypeScript)
-└── src/
-    ├── app/          # Routes: /, /games, /checkout, /order-success,
-    │                 #         /metode-pembayaran, /admin-dashboard, /login ...
-    ├── components/   # Header, Footer, CartDrawer, WhatsAppFloating, AuthModal,
-    │                 # OrderStruk, ServiceBannerGrid, ...
-    ├── context/      # CartContext, AuthContext
-    ├── hooks/        # useRegion (RajaOngkir provinces/cities)
-    ├── lib/          # api.ts (url + authHeaders), staticGames.json (fallback)
-    └── data/
-
-backend/ (Django 6 + DRF, Supabase Postgres)
-└──
-    ├── core/         # Settings, token-based auth, CORS
-    ├── catalog/      # Game, GameVariant, Platform, seed_catalog
-    ├── orders/       # Order, OrderItem, MidtransSnap, RajaOngkir,
-    │                 # webhook SHA-512, admin stats, admin stock/users
-    └── api/          # WSGI/ASGI entrypoint
+```text
+Play_Haven/
+├── frontend/
+│   └── src/
+│       ├── app/          # Halaman dan routing Next.js
+│       ├── components/   # Komponen antarmuka
+│       ├── context/      # State autentikasi, keranjang, dan pengaturan
+│       ├── data/         # Katalog dan data wilayah cadangan
+│       ├── hooks/        # Hook pemilihan wilayah
+│       ├── lib/          # Utilitas API dan autentikasi
+│       └── types/        # Tipe data katalog
+├── backend/
+│   ├── api/              # Entrypoint deployment
+│   ├── catalog/          # Model, API, dan seed katalog
+│   ├── core/             # Konfigurasi Django dan autentikasi
+│   ├── orders/           # Pesanan, pembayaran, pengiriman, dan API admin
+│   └── manage.py
+└── docs/                 # Screenshot aplikasi
 ```
 
-### Alur Pembayaran
+Frontend berkomunikasi dengan backend melalui REST API dengan prefix `/api/v1/`.
 
-```
-[Checkout FE] → POST /orders/create/
-                ↳ backend: atomic stok, order_number PH-XXXXXX,
-                           snap.create_transaction()
-                ↳ FE: window.snap.pay(token)
-                       → popup QRIS / VA BCA/Mandiri/BRI
-                       → user bayar
-[Midtrans] → POST /orders/payments/webhook/  (async)
-             ↳ verifikasi signature_key = SHA-512(order_id+status_code+gross+server_key)
-             ↳ capture/settlement → status PAID
-             ↳ cancel/deny/expire  → stok restored
-[FE] → /order-success?order=PH-XXXXXX (struk + QR invoice)
-```
+## Menjalankan Secara Lokal
 
----
+Siapkan Git, Node.js beserta npm, Python yang kompatibel dengan dependensi di `backend/requirements.txt`, serta database PostgreSQL yang mendukung SSL. Integrasi pembayaran dan pengiriman memerlukan kredensial Midtrans Sandbox dan RajaOngkir.
 
-## 🚀 Cara Menjalankan
-
-### 1. Clone & Setup
+### 1. Clone Repositori
 
 ```bash
 git clone https://github.com/fawwazking/Play_Haven.git
 cd Play_Haven
 ```
 
-### 2. Frontend (Next.js)
+### 2. Siapkan Backend
+
+Dari direktori utama proyek:
+
+```bash
+cd backend
+python -m venv .venv
+```
+
+Aktifkan virtual environment sesuai sistem operasi:
+
+```powershell
+# Windows PowerShell
+.\.venv\Scripts\Activate.ps1
+```
+
+```bash
+# Linux / macOS
+source .venv/bin/activate
+```
+
+Instal dependensi:
+
+```bash
+pip install -r requirements.txt
+```
+
+Buat file `backend/.env` dengan konfigurasi berikut dan ganti nilai contoh menggunakan kredensial Anda:
+
+```dotenv
+SECRET_KEY=replace-with-a-random-secret-key
+DEBUG=True
+ALLOWED_HOSTS=localhost,127.0.0.1
+DATABASE_URL=postgresql://username:password@database-host:5432/playhaven
+CORS_ALLOWED_ORIGINS=http://localhost:3000
+
+MIDTRANS_SERVER_KEY=SB-Mid-server-...
+MIDTRANS_CLIENT_KEY=SB-Mid-client-...
+MIDTRANS_IS_PRODUCTION=False
+
+RAJAONGKIR_API_KEY=your-rajaongkir-api-key
+RAJAONGKIR_ORIGIN_SUBDISTRICT=575
+```
+
+Sesuaikan nilai asal pengiriman dengan konfigurasi RajaOngkir Anda. Backend saat ini menggunakan endpoint RajaOngkir Starter dan meneruskan nilai `RAJAONGKIR_ORIGIN_SUBDISTRICT` sebagai parameter `origin`.
+
+Jalankan migrasi, isi katalog awal, dan buat akun administrator:
+
+```bash
+python manage.py migrate
+python manage.py seed_catalog
+python manage.py createsuperuser
+python manage.py runserver
+```
+
+Backend tersedia di `http://127.0.0.1:8000`, dengan Django Admin di `http://127.0.0.1:8000/admin/`.
+
+### 3. Siapkan Frontend
+
+Buka terminal baru, lalu jalankan dari direktori utama proyek:
 
 ```bash
 cd frontend
 npm install
-# buat .env.local
-cp .env.local.example .env.local   # atau isi manual, lihat tabel di bawah
-npm run dev                        # http://localhost:3000
 ```
 
-### 3. Backend (Django)
+Buat file `frontend/.env.local`:
+
+```dotenv
+NEXT_PUBLIC_API_URL=http://127.0.0.1:8000
+NEXT_PUBLIC_MIDTRANS_CLIENT_KEY=SB-Mid-client-...
+NEXT_PUBLIC_MIDTRANS_SNAP_URL=https://app.sandbox.midtrans.com/snap/snap.js
+```
+
+Gunakan client key dari proyek Midtrans yang sama dengan backend. Simpan server key hanya pada konfigurasi backend.
 
 ```bash
-cd backend
-python -m venv venv
-# Windows: venv\Scripts\activate  |  Linux/mac: source venv/bin/activate
-pip install -r requirements.txt
-
-# .env untuk backend
-#   SECRET_KEY=<django secret>
-#   DEBUG=True
-#   DATABASE_URL=postgres://postgres:<pw>@localhost:5432/playhaven
-#   MIDTRANS_SERVER_KEY=SB-Mid-server-...
-#   MIDTRANS_CLIENT_KEY=SB-Mid-client-...
-#   MIDTRANS_IS_PRODUCTION=False
-#   RAJAONGKIR_API_KEY=***
-#   RAJAONGKIR_ORIGIN_SUBDISTRICT=575
-
-python manage.py migrate
-python manage.py seed_catalog    # populate 88 game + 200 varian
-python manage.py createsuperuser --username Hqiraa --email Fawwazwijdan19@gmail.com
-python manage.py runserver       # http://127.0.0.1:8000
+npm run dev
 ```
 
-### 4. Satu-Klik (Windows)
+Frontend tersedia di `http://localhost:3000`. Dashboard administrasi tersedia di `/admin-dashboard` setelah login menggunakan akun admin.
 
-```bash
-# di root, jalankan:
-run_all.bat
-# → start backend :8000 & frontend :3000 di 2 terminal
-```
+## Alur Pembayaran
 
-### 5. Frontend Env (`.env.local`)
+1. Pelanggan mengisi data pengiriman dan mengirim pesanan ke `POST /api/v1/orders/create/`.
+2. Backend memvalidasi stok, membuat pesanan, dan meminta token transaksi Midtrans Snap.
+3. Frontend menampilkan pilihan pembayaran melalui Midtrans Snap.
+4. Midtrans mengirim notifikasi ke `POST /api/v1/payments/webhook/`.
+5. Backend memverifikasi signature dan memperbarui status pesanan. Pembatalan, penolakan, atau kedaluwarsa transaksi memicu pengembalian stok.
+6. Halaman `/order-success?order=PH-XXXXXX` menampilkan ringkasan pesanan.
 
-| Var | Contoh |
-|---|---|
-| `NEXT_PUBLIC_API_URL` | `http://127.0.0.1:8000` |
-| `NEXT_PUBLIC_MIDTRANS_CLIENT_KEY` | `SB-Mid-client-...` |
-| `NEXT_PUBLIC_MIDTRANS_SNAP_URL` | `https://app.sandbox.midtrans.com/snap/snap.js` |
+Untuk menerima notifikasi saat pengembangan lokal, gunakan URL backend publik yang dapat dijangkau Midtrans dan arahkan URL notifikasi ke endpoint webhook di atas. Konfigurasi contoh menggunakan mode sandbox untuk pengujian pembayaran.
 
----
+## Pengembangan
 
-## 🎨 Tech Stack
+Perintah berikut dijalankan dari direktori `frontend/`:
 
-| Layer | Teknologi |
-|---|---|
-| Frontend | Next.js 16 (App Router) · React 19 · TypeScript · Tailwind CSS 4 · lucide-react · qrcode |
-| Backend | Django 6.1 · Django REST Framework · midtransclient · requests · gunicorn/whitenoise |
-| DB | PostgreSQL (Supabase) via `dj-database-url` + `psycopg2-binary` |
-| Payment | **Midtrans Snap** (Sandbox) — QRIS, Virtual Account, Card, E-Wallet |
-| Shipping | **RajaOngkir Starter** — JNE, TIKI, POS Indonesia |
-| Deploy | Vercel (frontend + backend serverless), Supabase pooler `aws-0-ap-southeast-1.pooler:6543` |
-| UI Design | Terinspirasi PlayStation Store / PSEGameShop — hero 3D box, slide-over quick cart, Rajdhani + Plus Jakarta Sans |
+| Perintah | Fungsi |
+| --- | --- |
+| `npm run dev` | Menjalankan server pengembangan. |
+| `npm run lint` | Memeriksa kode dengan ESLint. |
+| `npm run build` | Membuat build produksi. |
+| `npm start` | Menjalankan hasil build produksi. |
 
----
+Untuk penyesuaian proyek:
 
-## 🔧 Kustomisasi
+- **Identitas visual:** `frontend/src/components/Header.tsx` dan `frontend/src/app/globals.css`.
+- **Data katalog awal:** `backend/catalog/management/commands/seed_catalog.py`.
+- **Integrasi pembayaran dan pengiriman:** `backend/orders/views.py`.
+- **Konfigurasi deployment backend:** `backend/vercel.env.example`.
 
-- **Ganti brand:** logo di `src/components/Header.tsx`, palette di `src/app/globals.css` (`--color-*`).
-- **Tambah game/varian:** `backend/catalog/management/commands/seed_catalog.py` → run `python manage.py seed_catalog`.
-- **Ganti payment provider:** isolasi di `backend/orders/views.py:get_midtrans_snap` — satu fungsi, dua endpoint (`create` + `webhook`).
-- **Origin Ongkir:** `RAJAONGKIR_ORIGIN_SUBDISTRICT` di `backend/.env` (default `575`).
+## Pengembang
 
----
+Dikembangkan oleh [Fawwaz Wijdan](https://github.com/fawwazking).
 
-## 📄 Lisensi
+## Ketentuan Penggunaan
 
-Proyek akademik — E-Commerce Final Project Semester 5. Tidak untuk komersial.
-
-**Credit:**
-- Fawwaz Wijdan (Hqiraa, NIM 3337240058) — fullstack, Midtrans/RajaOngkir integration, UI
-- Yafi Nur Firos (NIM 3337240001) — catalog & payment flow
+Penggunaan proyek ini dibatasi untuk keperluan nonkomersial.
